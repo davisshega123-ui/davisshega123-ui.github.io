@@ -23,7 +23,7 @@ nav{display:flex;gap:1.75rem;font-weight:700}nav a{text-decoration:none}nav a:ho
 h1{font-size:clamp(3.3rem,min(8.2vw,15vh),8.6rem);max-width:8.6em}
 .drive{display:flex;align-items:center;gap:1.25rem}
 #tach{width:clamp(7.5rem,13vw,12rem);flex:none}
-.pedal{user-select:none;-webkit-user-select:none;touch-action:none;background:var(--ink);color:#fff;border:0;border-radius:.6rem .6rem 1.1rem 1.1rem;width:6.4rem;height:8.6rem;cursor:pointer;font:600 1.3rem/1.02 BC;padding:.8rem .6rem;display:flex;flex-direction:column;justify-content:space-between;transform-origin:50% 100%;transition:transform .16s;box-shadow:0 .55rem 0 #0006}
+.pedal{overflow:hidden;user-select:none;-webkit-user-select:none;touch-action:none;background:var(--ink);color:#fff;border:0;border-radius:.6rem .6rem 1.1rem 1.1rem;width:6.4rem;height:8.6rem;cursor:pointer;font:600 1.3rem/1.02 BC;padding:.8rem .6rem;display:flex;flex-direction:column;justify-content:space-between;transform-origin:50% 100%;transition:transform .16s;box-shadow:0 .55rem 0 #0006}
 .pedal i{display:block;height:3.3rem;background:repeating-linear-gradient(#ffffff38 0 5px,transparent 5px 13px);border-radius:3px}
 .pedal.on{transform:perspective(400px) rotateX(24deg) translateY(.4rem);box-shadow:0 .1rem 0 #0006}
 .eng{flex:1;min-height:18rem;position:relative;margin-top:clamp(.75rem,2.5vh,2rem)}
@@ -86,34 +86,35 @@ footer{background:var(--y);padding:clamp(4.5rem,11vh,8rem) var(--pad) 6rem}
 (()=>{const $=i=>document.getElementById(i),INK='#20262b',still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 // ---------- engine
 const E=$('engine'),X=[400,600,800,1000],CY=470,R=52,L=172,PH=[0,540,180,360],PIN=[0,180,180,0];
-let s=`<defs><pattern id="h" width="13" height="13" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="13" height="13" fill="#e9eeec"/><path d="M0 0V13" stroke="#cf3421" stroke-width="3"/></pattern><pattern id="teeth" width="20" height="14" patternUnits="userSpaceOnUse"><rect width="20" height="14" fill="#8d999f"/><rect width="20" height="5" fill="${INK}"/></pattern></defs>
-<g stroke="${INK}" stroke-width="5" stroke-linejoin="round">
-<path d="M290 398V30q0-22 22-22H1088q22 0 22 22V398l34 40V700H256V438z" fill="url(#h)"/>
-<path d="M318 60h764v62H318z" fill="#dfe6e5"/>
-<path d="M300 408H1100L1118 440V720H282V440z" fill="#aeb9bd"/>`;
-X.forEach((x,i)=>{s+=`<path d="M${x-71} 186q0-26 26-26h90q26 0 26 26V410H${x-71}z" fill="#dbe2e3"/><rect id="ch${i}" x="${x-68.5}" y="163" width="137" height="60" rx="22" stroke="none"/><g id="fl${i}" opacity="0" stroke="none"><path d="M${x} 158l20 24 34-6-14 28 22 26-36 0-26 30-26-30-36 0 22-26-14-28 34 6z" fill="#fff3b0"/></g>`});
-s+=`<rect x="270" y="${CY-17}" width="860" height="34" fill="#75838a"/>`;
-X.forEach((x,i)=>{s+=`<g id="cw${i}"><rect x="${x-58}" y="0" width="26" height="10" fill="#8d999f"/><rect x="${x+32}" y="0" width="26" height="10" fill="#8d999f"/></g><rect id="pn${i}" x="${x-34}" width="68" height="34" rx="4" fill="#dfe6e5"/><g id="rd${i}"><path id="rb${i}" fill="#c3ccd0"/></g><g id="ps${i}"><path d="M${x-67} 0h134v84h-24v-24h-86v24h-24z" fill="#f4f6f5"/><path d="M${x-67} 12h134M${x-67} 23h134M${x-67} 34h134" stroke-width="4"/><circle cx="${x}" cy="58" r="11" fill="#75838a"/></g>`;
- s+=`<rect x="${x-7}" y="112" width="14" height="54" fill="#fff"/><path d="M${x-4} 166v12h8" fill="none" stroke-width="4"/>`;
- [-38,38].forEach((o,j)=>{s+=`<g id="v${i}${j}"><path d="M${x+o-4} 92h8v64l14 10h-36l14-10z" fill="${j?'#e08a62':'#8fb7cc'}" stroke-width="4"/><path d="M${x+o-13} 92h26" stroke-width="7"/></g><path d="M${x+o-11} 100l22 7-22 7 22 7-22 7 22 7" fill="none" stroke-width="3.5"/><rect id="cam${i}${j}" x="${x+o-13}" width="26" rx="3" fill="#f7b916" stroke-width="4"/>`})});
-s+=`<rect x="236" y="66" width="872" height="13" fill="#75838a" stroke-width="4"/>`;
-s+=`<g><rect x="196" y="22" width="42" height="102" fill="url(#teeth)" id="g1"/><rect x="196" y="${CY-32}" width="42" height="64" fill="url(#teeth)"/><rect x="203" y="110" width="28" height="${CY-130}" fill="${INK}"/><path d="M217 ${CY-24}V114" stroke="#f7b916" stroke-width="4" stroke-dasharray="9 11" id="belt"/><rect x="1144" y="${CY-140}" width="46" height="280" fill="url(#teeth)"/></g></g>
-<g font-family="BC" font-weight="800" font-size="30" text-anchor="middle" fill="${INK}" id="words">${X.map((x,i)=>`<g><rect x="${x-58}" y="372" width="116" height="38" fill="#fff" stroke="${INK}" stroke-width="4"/><text id="w${i}" x="${x}" y="401"></text></g>`).join('')}</g>`;
+const M={hi:'#f3f6f7',lt:'#d9e0e3',md:'#b3bec3',dk:'#87949b',dp:'#5f6c73'},bar=(x,y,w,h,r=0,b=M.lt)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${b}"/>`;
+let s=`<defs><pattern id="teeth" width="20" height="12" patternUnits="userSpaceOnUse"><rect width="20" height="12" fill="#5f6c73"/><rect width="20" height="7" rx="1" fill="#87949b"/></pattern>${X.map((x,i)=>`<clipPath id="cp${i}"><rect id="cr${i}" x="${x-64}" y="164" width="128" rx="16"/></clipPath>`).join('')}</defs>
+<path d="M286 74q0-40 40-40H1074q40 0 40 40V392q0 16 12 26l22 20V720H252V438l22-20q12-10 12-26z" fill="#2b343a"/>
+<rect x="314" y="54" width="772" height="74" rx="20" fill="#1b2227"/>
+<path d="M276 446q0-14 14-14H1110q14 0 14 14V720H276z" fill="#1b2227"/>`;
+X.forEach((x,i)=>{s+=`<path d="M${x-72} 176q0-22 22-22h100q22 0 22 22V452H${x-72}z" fill="#87949b"/><path d="M${x-66} 180q0-20 20-20h92q20 0 20 20V452H${x-66}z" fill="#151b1f"/><rect id="ch${i}" x="${x-64}" y="164" width="128" height="60" rx="16"/><g clip-path="url(#cp${i})"><circle id="fl${i}" cx="${x}" cy="172" r="10" fill="#ffd36b"/><circle id="fm${i}" cx="${x}" cy="172" r="6" fill="#fff4cf"/></g>`});
+s+=bar(250,CY-15,900,30,0,M.md)+bar(250,CY-15,900,8,0,M.lt)+bar(250,CY+7,900,8,0,M.dk);
+X.forEach((x,i)=>{s+=`<g id="cw${i}"><rect x="${x-60}" width="25" rx="9" fill="${M.dk}"/><rect x="${x+35}" width="25" rx="9" fill="${M.dk}"/></g><g id="pn${i}">${bar(x-37,-15,74,30,0,M.md)+bar(x-37,-15,74,8,0,M.lt)+bar(x-37,7,74,8,0,M.dk)}</g><path id="rb${i}" fill="${M.lt}"/><path id="rs${i}" fill="${M.md}"/>
+<g id="ps${i}"><path d="M${x-64} 6q0-6 6-6h116q6 0 6 6v76q0 5-5 5h-15q-5 0-5-5V64h-78v18q0 5-5 5h-15q-5 0-5-5z" fill="${M.lt}"/><path d="M${x-64} 6q0-6 6-6h16v64h3v18q0 5-5 5h-15q-5 0-5-5z" fill="${M.hi}"/><path d="M${x+64} 6q0-6-6-6h-22v64h3v18q0 5 5 5h15q5 0 5-5z" fill="${M.md}"/>${[12,22,32].map(y=>bar(x-64,y,128,3.5,0,M.dp)).join('')}<circle cx="${x}" cy="56" r="13" fill="${M.dp}"/><circle cx="${x}" cy="56" r="6.5" fill="${M.lt}"/></g>
+${bar(x-8,96,16,40,5,'#fff')+bar(x-10,132,20,12,2,M.md)+bar(x-5,144,10,18,2,M.dk)+bar(x-2,162,4,8,1,M.hi)}`;
+ [-38,38].forEach((o,j)=>{const k=j?'#e58a5e':'#7db4cf';s+=`<g id="v${i}${j}">${bar(x+o-3,88,6,70,0,M.lt)}<path d="M${x+o-3} 146h6q1 12 17 17v5h-40v-5q16-5 17-17z" fill="${k}"/>${bar(x+o-13,86,26,6,3,M.lt)}</g><g id="sp${i}${j}">${[0,1,2,3,4].map(q=>`<rect x="${x+o-11}" width="22" height="4" rx="2" fill="${M.dk}"/>`).join('')}</g><g><rect id="cam${i}${j}" x="${x+o-13}" width="26" rx="7" fill="#f7b916"/></g>`})});
+s+=bar(236,68,864,10,0,M.md)+bar(236,68,864,3.5,0,M.hi);
+s+=`<rect x="196" y="22" width="42" height="102" rx="6" fill="url(#teeth)"/><rect x="196" y="${CY-32}" width="42" height="64" rx="6" fill="url(#teeth)"/><rect x="202" y="100" width="30" height="${CY-110}" fill="#2b343a"/><path d="M217 ${CY-10}V100" stroke="#5f6c73" stroke-width="18" stroke-dasharray="3 9" id="belt"/><rect x="1150" y="${CY-140}" width="44" height="280" rx="8" fill="url(#teeth)"/>
+<g font-family="BC" font-weight="600" font-size="27" text-anchor="middle" fill="#fff" id="words">${X.map((x,i)=>`<g><rect x="${x-54}" y="384" width="108" height="36" rx="18" fill="#1b2227"/><text id="w${i}" x="${x}" y="411"></text></g>`).join('')}</g>`;
 E.innerHTML=s;const el=id=>E.querySelector('#'+id),mx=(a,b,t)=>a.map((v,i)=>Math.round(v+(b[i]-v)*t));
-const parts=X.map((x,i)=>({ch:el('ch'+i),fl:el('fl'+i),cw:el('cw'+i).children,pn:el('pn'+i),rb:el('rb'+i),ps:el('ps'+i),v:[el('v'+i+0),el('v'+i+1)],cam:[el('cam'+i+0),el('cam'+i+1)],w:el('w'+i)})),teeth=el('teeth'),belt=el('belt'),words=el('words');
+const parts=X.map((x,i)=>({ch:el('ch'+i),cr:el('cr'+i),fl:el('fl'+i),fm:el('fm'+i),cw:el('cw'+i).children,pn:el('pn'+i),rb:el('rb'+i),rs:el('rs'+i),ps:el('ps'+i),v:[el('v'+i+0),el('v'+i+1)],sp:[el('sp'+i+0).children,el('sp'+i+1).children],cam:[el('cam'+i+0),el('cam'+i+1)],w:el('w'+i)})),teeth=el('teeth'),belt=el('belt'),words=el('words');
 const lift=(c,a,b)=>{let q=((c-a)%720+720)%720;return q<b?Math.sin(q/b*Math.PI):0};
 let th=35,rpm=800,on=0,last=0;
-function draw(){parts.forEach((o,i)=>{const x=X[i],a=(th+PIN[i])*Math.PI/180,py=CY-R*Math.cos(a),wy=CY-R*Math.cos(a)-Math.sqrt(L*L-(R*Math.sin(a))**2),top=wy-58;
+function draw(){parts.forEach((o,i)=>{const x=X[i],a=(th+PIN[i])*Math.PI/180,py=CY-R*Math.cos(a),wy=CY-R*Math.cos(a)-Math.sqrt(L*L-(R*Math.sin(a))**2),top=wy-56;
  const c=((th-PH[i])%720+720)%720;
- o.ps.setAttribute('transform',`translate(0 ${top})`);o.ch.setAttribute('height',Math.max(6,top-163));
- let col;if(c<180)col=mx([255,120,30],[214,140,110],c/180);else if(c<360)col=[176,176,172];else if(c<540)col=mx([214,228,234],[150,196,218],(c-360)/180);else col=mx([150,196,218],[78,142,184],(c-540)/180);
- o.ch.setAttribute('fill',`rgb(${col})`);o.fl.setAttribute('opacity',c<62?1-c/62:0);o.fl.setAttribute('transform',`translate(${x} ${158}) scale(${.7+c/130}) translate(${-x} ${-162})`);
+ o.ps.setAttribute('transform',`translate(0 ${top})`);const gh=Math.max(6,top-161);o.ch.setAttribute('height',gh);o.cr.setAttribute('height',gh);
+ let col;if(c<180)col=mx([242,122,44],[206,150,124],c/180);else if(c<360)col=mx([206,150,124],[150,156,158],Math.min(1,(c-180)/60));else if(c<540)col=mx([214,228,234],[150,196,218],(c-360)/180);else col=mx([150,196,218],[78,142,184],(c-540)/180);
+ o.ch.setAttribute('fill',`rgb(${col})`);const fo=c<90?1-c/90:0;o.fl.setAttribute('opacity',fo);o.fm.setAttribute('opacity',fo);o.fl.setAttribute('r',18+c*.9);o.fm.setAttribute('r',10+c*.5);
  for(const w of o.cw){const up=Math.min(py-22,CY+R*Math.cos(a)*.9-24),dn=Math.max(py+22,CY+R*Math.cos(a)*.9+24);w.setAttribute('y',up);w.setAttribute('height',dn-up)}
- o.pn.setAttribute('y',py-17);
- o.rb.setAttribute('d',`M${x-12} ${wy+4}h24l8 ${py-wy-32}h10v48h-60v-48h10z`);
- [lift(c,360-14,230),lift(c,128,236)].forEach((l,j)=>{o.v[j].setAttribute('transform',`translate(0 ${l*17})`);o.cam[j].setAttribute('y',60-(1-l)*9);o.cam[j].setAttribute('height',25+(1-l)*9+l*21)});
+ o.pn.setAttribute('transform',`translate(0 ${py})`);
+ const rh=py-wy;o.rb.setAttribute('d',`M${x-11} ${wy+4}h22l7 ${rh-34}q12 2 12 14v28q0 10-10 10h-40q-10 0-10-10v-28q0-12 12-14z`);o.rs.setAttribute('d',`M${x+3} ${wy+4}h8l7 ${rh-34}q12 2 12 14v28q0 10-10 10h-10z`);
+ [lift(c,360-14,230),lift(c,128,236)].forEach((l,j)=>{o.v[j].setAttribute('transform',`translate(0 ${l*15})`);[...o.sp[j]].forEach((r,q)=>r.setAttribute('y',96+l*15+q*(8.4-l*3.6)));o.cam[j].setAttribute('y',60-(1-l)*9);o.cam[j].setAttribute('height',25+(1-l)*9+l*21)});
  const n=c<180?'Bang':c<360?'Exhaust':c<540?'Intake':'Squeeze';if(o.w.textContent!==n)o.w.textContent=n});
- teeth.setAttribute('patternTransform',`translate(0 ${(th*.35)%14})`);belt.setAttribute('stroke-dashoffset',-(th*.35)%20)}
+ teeth.setAttribute('patternTransform',`translate(0 ${(th*.35)%12})`);belt.setAttribute('stroke-dashoffset',-(th*.35)%12)}
 // ---------- tach
 const T=$('tach');let g='<circle cx="100" cy="100" r="96" fill="#20262b"/><path d="M155.4 155.4A78.4 78.4 0 0 0 178.4 100" transform="rotate(-10 100 100)" fill="none" stroke="#cf3421" stroke-width="9"/>';
 for(let i=0;i<=16;i++){const a=(-225+i*270/16)*Math.PI/180,r=i%2?74:66;g+=`<path d="M${100+Math.cos(a)*r} ${100+Math.sin(a)*r}L${100+Math.cos(a)*83} ${100+Math.sin(a)*83}" stroke="#fff" stroke-width="${i%2?2:4}"/>`;if(!(i%2))g+=`<text x="${100+Math.cos(a)*50}" y="${108+Math.sin(a)*50}" fill="#fff" font-family="BC" font-weight="800" font-size="23" text-anchor="middle">${i/2}</text>`}
